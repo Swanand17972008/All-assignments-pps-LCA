@@ -1,1 +1,25 @@
 
+
+#include <stdio.h>
+
+void calculateDistance(float *rotations, float *circumference, float *distance)
+{
+    *distance = (*rotations) * (*circumference);
+}
+
+int main()
+{
+    float rotations, circumference, distance;
+
+    printf("Enter number of wheel rotations: ");
+    scanf("%f", &rotations);
+
+    printf("Enter wheel circumference (cm): ");
+    scanf("%f", &circumference);
+
+    calculateDistance(&rotations, &circumference, &distance);
+
+    printf("Distance travelled by robot = %.2f cm", distance);
+
+    return 0;
+}
