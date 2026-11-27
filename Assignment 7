@@ -1,1 +1,48 @@
 
+#include <stdio.h>
+
+int main()
+{
+    int n, i;
+    int sensor_id;
+    char sensor_type[20];
+    float distance, threshold;
+
+    printf("Enter number of sensors: ");
+    scanf("%d", &n);
+
+    for(i = 1; i <= n; i++)
+    {
+        printf("\nEnter details of Sensor %d\n", i);
+
+        printf("Enter Sensor ID: ");
+        scanf("%d", &sensor_id);
+
+        printf("Enter Sensor Type: ");
+        scanf("%19s", sensor_type);
+
+        printf("Enter Distance in cm: ");
+        scanf("%f", &distance);
+
+        printf("Enter Safety Threshold in cm: ");
+        scanf("%f", &threshold);
+
+        printf("\n--- Sensor Details ---\n");
+        printf("Sensor ID: %d\n", sensor_id);
+        printf("Sensor Type: %s\n", sensor_type);
+        printf("Distance: %.2f cm\n", distance);
+        printf("Safety Threshold: %.2f cm\n", threshold);
+
+        if(distance <= threshold)
+        {
+            printf("Warning! Obstacle Detected.\n");
+        }
+        else
+        {
+            printf("Path is Safe.\n");
+        }
+    }
+
+    return 0;
+}
+
